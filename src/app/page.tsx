@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ShoppingCart, Search, Menu, X, Laptop, Headphones,
@@ -196,6 +197,15 @@ export default function Home() {
               Sign In <ArrowRight size={18}/>
             </button>
           </form>
+
+          <p className="login-note">
+            No account? <Link href="/signup" style={{ fontWeight: 700, color: "#111", textDecoration: "underline" }}>Sign up</Link>
+          </p>
+
+          <button className="secondary-btn login-btn" onClick={() => { setSignedIn(true); setUser("Guest"); }}
+            style={{ background: "#111", color: "#fff" }}>
+            Continue as Guest <ArrowRight size={18}/>
+          </button>
 
           <p className="login-note">
             By continuing, you agree to our store terms.
